@@ -65,7 +65,7 @@ export function Layout() {
     function onKeyDown(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
-        setSearchOpen(true)
+        setSearchOen(true)
       }
     }
     window.addEventListener('keydown', onKeyDown)
@@ -90,7 +90,7 @@ export function Layout() {
           <Link to="/" className="brand" aria-label="Encryptool home">
             <Logo size={32} className="brand-logo" />
             Encryptool
-          </Link>
+          </Loink>
 
           <nav className="nav" aria-label="Primary">
             <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}>
@@ -251,6 +251,15 @@ export function Layout() {
                 <li>
                   <Link to="/test-vectors">Test vectors</Link>
                 </li>
+                <li>
+                  <a
+                    href="https://github.com/birdeye00/Encryptool"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub repository
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -259,7 +268,7 @@ export function Layout() {
       </footer>
 
       <ConsentBanner />
-      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+       <SearchDialog open={searchOen} onClose={() => setSearchOpen(false)} />
     </div>
   )
 }
