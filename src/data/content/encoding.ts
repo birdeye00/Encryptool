@@ -70,7 +70,6 @@ export const encodingContent: Record<string, ToolContent> = {
         'encoding vs hashing',
       ],
       datePublished: '2026-11-26',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'Every few months a leaked configuration file makes the news with credentials stored as Base64, as if the encoding were protection. It is not. Understanding the three transformations (encoding, hashing and encryption) prevents a whole class of avoidable incidents.',
@@ -222,7 +221,6 @@ printf 'dXNlcjpwYXNz' | base64 -d`,
         'query string encoding',
       ],
       datePublished: '2026-11-27',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'Percent encoding looks trivial until a plus sign turns into a space and a search query returns the wrong page. The rules are small, but the failure modes are surprisingly common in web applications.',
@@ -389,7 +387,6 @@ encodeURI('c++ tutorial')
         'json best practices',
       ],
       datePublished: '2026-11-28',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'There are two different questions when JSON fails. Is this valid JSON, and is it the JSON my application expects? A formatter answers the first in milliseconds; a schema answers the second.',
@@ -542,7 +539,6 @@ console.log(data.id)
         'alg none attack',
       ],
       datePublished: '2026-11-29',
-      dateModified: '2026-12-24',
       readMinutes: 9,
       intro:
         'JWTs are popular because they are compact and self-describing, which is also why they are frequently misused. The token is not a secret, and decoding it is not authentication. Understanding the three segments makes the correct verification rules obvious.',

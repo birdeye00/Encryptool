@@ -70,7 +70,6 @@ export const generatorsContent: Record<string, ToolContent> = {
         'print qr code',
       ],
       datePublished: '2026-11-16',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'Generating a QR code takes a second. Making one that scans reliably on a poster, a receipt or a phone screen at arm length takes a few small decisions about payload, redundancy and physical size.',
@@ -217,7 +216,6 @@ export const generatorsContent: Record<string, ToolContent> = {
         'gamer tag ideas',
       ],
       datePublished: '2026-11-17',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'A username is a small piece of branding with long consequences. It follows you across comments, commits, invoices and support tickets, and it is much harder to change than it looks.',

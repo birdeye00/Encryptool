@@ -50,38 +50,47 @@ function seoPlugin(env: Record<string, string>, isSsrBuild: boolean): Plugin {
     closeBundle() {
       if (isSsrBuild) return
       const outDir = resolve(process.cwd(), 'dist')
-      const lastmod = new Date().toISOString().slice(0, 10)
+      const latest = (dates: string[]): string =>
+        dates.reduce((newest, date) => (date > newest ? date : newest), '')
+      const guideDate = (guide: (typeof guides)[number]): string => guide.dateModified ?? guide.datePublished
+      const reviewed = (toolSlug: string): string => tools.find((tool) => tool.slug === toolSlug)?.reviewed ?? '2026-12-24'
 
-      type Entry = { loc: string; priority: string; changefreq: string }
+      type Entry = { loc: string; lastmod: string; priority: string; changefreq: string }
       const entries: Entry[] = [
-        { loc: '/', priority: '1.0', changefreq: 'weekly' },
-        { loc: '/tools', priority: '0.9', changefreq: 'weekly' },
-        { loc: '/guides', priority: '0.8', changefreq: 'weekly' },
+        { loc: '/', lastmod: '2026-12-25', priority: '1.0', changefreq: 'weekly' },
+        { loc: '/tools', lastmod: latest(tools.map((tool) => tool.reviewed)), priority: '0.9', changefreq: 'weekly' },
+        { loc: '/guides', lastmod: latest(guides.map(guideDate)), priority: '0.8', changefreq: 'weekly' },
         ...landingPages.map((page) => ({
           loc: `/${page.slug}`,
+          lastmod: reviewed(page.toolSlug),
           priority: '0.9',
           changefreq: 'monthly',
         })),
         ...categories.map((category) => ({
           loc: `/tools/${category.id}`,
+          lastmod: latest(
+            tools.filter((tool) => tool.category === category.id).map((tool) => tool.reviewed),
+          ),
           priority: '0.8',
           changefreq: 'monthly',
         })),
         ...tools.map((tool) => ({
           loc: toolPath(tool),
+          lastmod: tool.reviewed,
           priority: '0.8',
           changefreq: 'monthly',
         })),
         ...guides.map((guide) => ({
           loc: guidePath(guide),
+          lastmod: guideDate(guide),
           priority: '0.7',
           changefreq: 'monthly',
         })),
-        { loc: '/about', priority: '0.5', changefreq: 'yearly' },
-        { loc: '/contact', priority: '0.4', changefreq: 'yearly' },
-        { loc: '/privacy', priority: '0.4', changefreq: 'yearly' },
-        { loc: '/terms', priority: '0.3', changefreq: 'yearly' },
-        { loc: '/test-vectors', priority: '0.6', changefreq: 'monthly' },
+        { loc: '/about', lastmod: '2026-12-24', priority: '0.5', changefreq: 'yearly' },
+        { loc: '/contact', lastmod: '2026-12-24', priority: '0.4', changefreq: 'yearly' },
+        { loc: '/privacy', lastmod: '2026-12-24', priority: '0.4', changefreq: 'yearly' },
+        { loc: '/terms', lastmod: '2026-12-24', priority: '0.3', changefreq: 'yearly' },
+        { loc: '/test-vectors', lastmod: '2026-12-24', priority: '0.6', changefreq: 'monthly' },
       ]
 
       const seen = new Set<string>()
@@ -96,7 +105,7 @@ function seoPlugin(env: Record<string, string>, isSsrBuild: boolean): Plugin {
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         ...urls.map(
           (entry) =>
-            `  <url><loc>${SITE_URL}${entry.loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority></url>`,
+            `  <url><loc>${SITE_URL}${entry.loc}</loc><lastmod>${entry.lastmod}</lastmod><changefreq>${entry.changefreq}</changefreq><priority>${entry.priority}</priority></url>`,
         ),
         '</urlset>',
         '',

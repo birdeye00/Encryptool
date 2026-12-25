@@ -3,8 +3,14 @@ import { useEffect } from 'react'
 export const SITE_URL = 'https://encryptool.online'
 export const SITE_NAME = 'Encryptool'
 export const OG_IMAGE = `${SITE_URL}/og-image.png`
-/** Bumped when the editorial copy or tool descriptions change. */
-export const CONTENT_UPDATED = '2026-12-24'
+/** Review date for the legal and information pages. */
+export const STATIC_PAGE_REVIEWED = '2026-12-24'
+
+/** Every page title ends with the same site suffix. */
+export function withSiteName(title: string): string {
+  const trimmed = title.trim()
+  return trimmed.endsWith('| Encryptool') ? trimmed : `${trimmed} | Encryptool`
+}
 
 /** Named author shown on About, guides and in structured data. */
 export const AUTHOR = {
@@ -103,7 +109,7 @@ function escapeHtml(value: string): string {
 
 /** Builds the per-page head tags that go into the prerendered HTML. */
 export function renderSeoHead({
-  title,
+  title: rawTitle,
   description,
   path = '/',
   keywords,
@@ -113,6 +119,7 @@ export function renderSeoHead({
   noindex = false,
   jsonLd,
 }: SeoOptions): string {
+  const title = withSiteName(rawTitle)
   const url = `${SITE_URL}${path}`
   const keywordString = (keywords && keywords.length > 0 ? keywords : DEFAULT_KEYWORDS).join(', ')
   const tags = [
@@ -184,12 +191,14 @@ export function webApplicationSchema({
   path,
   category,
   features,
+  dateModified,
 }: {
   name: string
   description: string
   path: string
   category: string
   features: string[]
+  dateModified: string
 }): JsonLd {
   return {
     '@type': 'WebApplication',
@@ -204,7 +213,7 @@ export function webApplicationSchema({
     isAccessibleForFree: true,
     featureList: features,
     author: { '@id': `${SITE_URL}/#author` },
-    dateModified: CONTENT_UPDATED,
+    dateModified,
     offers: {
       '@type': 'Offer',
       price: '0',
@@ -234,7 +243,7 @@ export function articleSchema({
   description,
   path,
   datePublished,
-  dateModified = CONTENT_UPDATED,
+  dateModified,
   citations,
   keywords,
 }: {
@@ -255,7 +264,7 @@ export function articleSchema({
     url: `${SITE_URL}${path}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE_URL}${path}` },
     datePublished,
-    dateModified,
+    dateModified: dateModified ?? datePublished,
     ...(citations && citations.length > 0 ? { citation: citations } : {}),
     inLanguage: 'en',
     image: {
@@ -272,7 +281,7 @@ export function articleSchema({
 }
 
 export function useSeo({
-  title,
+  title: rawTitle,
   description,
   path = '/',
   keywords,
@@ -282,6 +291,7 @@ export function useSeo({
   noindex = false,
   jsonLd,
 }: SeoOptions) {
+  const title = withSiteName(rawTitle)
   if (ssrActive) {
     ssrSeo = { title, description, path, keywords, type, image, imageAlt, noindex, jsonLd }
   }

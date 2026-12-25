@@ -43,7 +43,7 @@ type Decoded = {
 }
 
 export function JwtTool() {
-  const [input, setInput] = useState(sampleToken)
+  const [input, setInput] = useState('')
 
   const decoded = useMemo<Decoded>(() => {
     const trimmed = input.trim()

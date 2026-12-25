@@ -34,12 +34,18 @@ function toLocalInputValue(date: Date): string {
 }
 
 export function TimestampTool() {
-  const [now, setNow] = useState(() => Date.now())
-  const [input, setInput] = useState(() => String(Math.floor(Date.now() / 1000)))
+  // Start from fixed values so the server and the first client render match,
+  // then fill in the current time after hydration.
+  const [now, setNow] = useState(0)
+  const [input, setInput] = useState('')
   const [unit, setUnit] = useState<Unit>('auto')
-  const [dateInput, setDateInput] = useState(() => toLocalInputValue(new Date()))
+  const [dateInput, setDateInput] = useState('')
 
   useEffect(() => {
+    const start = Date.now()
+    setNow(start)
+    setInput(String(Math.floor(start / 1000)))
+    setDateInput(toLocalInputValue(new Date(start)))
     const timer = window.setInterval(() => setNow(Date.now()), 1000)
     return () => window.clearInterval(timer)
   }, [])
@@ -96,12 +102,16 @@ export function TimestampTool() {
         actions={<CopyButton value={String(Math.floor(now / 1000))} label="Copy seconds" />}
       >
         <div className="stat-grid">
-          <Stat label="Unix seconds" value={Math.floor(now / 1000)} />
-          <Stat label="Unix milliseconds" value={now} />
-          <Stat label="ISO 8601" value={new Date(now).toISOString()} />
+          <Stat label="Unix seconds" value={now ? Math.floor(now / 1000) : '…'} />
+          <Stat label="Unix milliseconds" value={now ? now : '…'} />
+          <Stat label="ISO 8601" value={now ? new Date(now).toISOString() : '…'} />
           <Stat
             label="Local time"
-            value={new Date(now).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'medium' })}
+            value={
+              now
+                ? new Date(now).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'medium' })
+                : '…'
+            }
           />
         </div>
       </Panel>
@@ -198,9 +208,9 @@ export function TimestampTool() {
               <CopyButton value={fromDate.toISOString()} label="Copy ISO" />
             </div>
           </>
-        ) : (
+        ) : dateInput ? (
           <Alert tone="error">Pick a valid date and time.</Alert>
-        )}
+        ) : null}
       </Panel>
     </>
   )

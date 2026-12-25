@@ -1,4 +1,3 @@
-import { lazy } from 'react'
 import { Link } from 'react-router-dom'
 import { AuthorByline } from '../components/AuthorByline'
 import { CodeSnippets } from '../components/CodeSnippets'
@@ -6,19 +5,18 @@ import { Icon } from '../components/Icon'
 import { ToolMount } from '../components/ToolMount'
 import { getLandingPage } from '../data/longtail'
 import type { LandingPage } from '../data/longtail'
+import { HashTool } from '../tools/HashTool'
+import { HmacTool } from '../tools/HmacTool'
 import { toolPath, tools } from '../data/tools'
 import { formatDate } from '../lib/dates'
 import {
-  CONTENT_UPDATED,
+  STATIC_PAGE_REVIEWED,
   breadcrumbSchema,
   faqSchema,
   useSeo,
   webApplicationSchema,
 } from '../lib/seo'
 import { NotFoundPage } from './NotFoundPage'
-
-const HashTool = lazy(() => import('../tools/HashTool').then((m) => ({ default: m.HashTool })))
-const HmacTool = lazy(() => import('../tools/HmacTool').then((m) => ({ default: m.HmacTool })))
 
 function EmbeddedTool({ page }: { page: LandingPage }) {
   if (page.toolSlug === 'hmac-generator') return <HmacTool />
@@ -35,6 +33,7 @@ export function LongTailPage({ slug }: { slug: string }) {
 function LandingContent({ page }: { page: LandingPage }) {
   const path = `/${page.slug}`
   const tool = tools.find((entry) => entry.slug === page.toolSlug)
+  const reviewed = tool?.reviewed ?? STATIC_PAGE_REVIEWED
 
   useSeo({
     title: page.seoTitle,
@@ -49,6 +48,7 @@ function LandingContent({ page }: { page: LandingPage }) {
         path,
         category: 'Cryptography',
         features: tool?.features ?? [],
+        dateModified: reviewed,
       }),
       faqSchema(page.faq),
       breadcrumbSchema([
@@ -80,7 +80,7 @@ function LandingContent({ page }: { page: LandingPage }) {
             </span>
             <span className="badge badge-neutral">
               <Icon name="clock" size={12} />
-              Last reviewed: {formatDate(CONTENT_UPDATED)}
+              Last reviewed: {formatDate(reviewed)}
             </span>
           </div>
         </div>

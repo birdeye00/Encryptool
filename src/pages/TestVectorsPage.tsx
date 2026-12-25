@@ -98,7 +98,7 @@ const vectors: Vector[] = [
 
 export function TestVectorsPage() {
   useSeo({
-    title: 'Test Vectors: How Encryptool Checks Correctness',
+    title: 'Test Vectors: How Tool Correctness Is Checked',
     description:
       'Known-answer test vectors for Encryptool tools: SHA-256, SHA-512, SHA-3, SHA-1, MD5, HMAC, Base64 and CRC-32 inputs and expected outputs, with links to the standards.',
     path: '/test-vectors',

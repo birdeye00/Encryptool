@@ -4,6 +4,7 @@ import { Icon } from '../components/Icon'
 import { CategoryCard } from '../components/CategoryCard'
 import { ToolCard } from '../components/ToolCard'
 import { categories } from '../data/categories'
+import { guides, guidePath } from '../data/content'
 import { tools, toolPath, totalTools } from '../data/tools'
 import { searchTools } from '../lib/search'
 import { useSeo } from '../lib/seo'
@@ -69,7 +70,7 @@ function HeroSearch() {
 
 export function HomePage() {
   useSeo({
-    title: 'Encryptool: Cryptography Tools That Never See Your Data',
+    title: 'Cryptography Tools That Never See Your Data',
     description:
       'A private, browser-based toolbox of 17 free cryptography and developer utilities: SHA-256, SHA-3, MD5 and bcrypt hashing, AES-256 and OpenSSL-compatible encryption, HMAC, RSA and ECDSA keys, Base64, JWT decoding, subnet math, UUIDs and more.',
     keywords: [
@@ -201,8 +202,50 @@ export function HomePage() {
                 <Link to="/tools/networking/timestamp-converter">Unix timestamp converter</Link> all
                 work offline once the page has loaded.
               </p>
+              <p className="section-desc" style={{ marginTop: 12 }}>
+                Results stay on your screen and disappear when you close the tab. The tools use the
+                Web Crypto API that is built into your browser, plus small open-source JavaScript
+                libraries for older algorithms such as MD5 and SHA-3. Each tool page lists the supported
+                algorithms, a last reviewed date and the guides that explain how the values are checked.
+              </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 className="section-title">Guides and worked examples</h2>
+              <p className="section-desc">
+                Learn the idea behind each tool with worked examples, comparison tables and links to
+                the primary standards.
+              </p>
+            </div>
+            <Link to="/guides" className="section-link">
+              All {guides.length} guides <Icon name="arrow-right" size={14} />
+            </Link>
+          </div>
+          <div className="guide-grid">
+            {guides.slice(0, 6).map((guide) => (
+              <article key={guide.slug} className="guide-card">
+                <h3 className="guide-card-title">
+                  <Link to={guidePath(guide)}>{guide.title}</Link>
+                </h3>
+                <p>{guide.description}</p>
+                <span className="guide-meta">{guide.readMinutes} min read</span>
+              </article>
+            ))}
+          </div>
+          <p className="section-desc" style={{ marginTop: 16 }}>
+            Popular explainers include{' '}
+            <Link to="/guides/sha-256-vs-sha-1">SHA-256 vs SHA-1</Link>,{' '}
+            <Link to="/guides/aes-256-gcm-explained">how AES-256-GCM uses nonces</Link> and{' '}
+            <Link to="/guides/jwt-structure-and-verification">what JWT decoding misses</Link>. You can
+            also check the <Link to="/test-vectors">published test vectors</Link> used to verify the
+            tools.
+          </p>
         </div>
       </section>
 

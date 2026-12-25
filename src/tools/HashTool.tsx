@@ -53,7 +53,7 @@ export function HashTool({
   defaultSource?: Source
 } = {}) {
   const [source, setSource] = useState<Source>(defaultSource)
-  const [text, setText] = useState('The quick brown fox jumps over the lazy dog')
+  const [text, setText] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [algorithm, setAlgorithm] = useState(defaultAlgorithm)
   const [rounds, setRounds] = useState(10)

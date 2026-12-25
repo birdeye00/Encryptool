@@ -7,6 +7,8 @@ export type Tool = {
   description: string
   category: CategoryId
   icon: IconName
+  /** Date this tool page was last checked and updated. */
+  reviewed: string
   keywords: string[]
   features: string[]
   about: string[]
@@ -16,6 +18,7 @@ export const tools: Tool[] = [
   // Cryptography & Security
   {
     slug: 'hash-generator',
+    reviewed: '2026-12-25',
     name: 'Hash Generator',
     description: 'Create SHA-256, SHA-512, SHA-3, MD5, SHA-1 and bcrypt digests from text or files.',
     category: 'cryptography',
@@ -34,6 +37,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'hash-identifier',
+    reviewed: '2026-11-19',
     name: 'Hash Identifier',
     description: 'Identify likely hash algorithms from a digest length and character set.',
     category: 'cryptography',
@@ -52,6 +56,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'hmac-generator',
+    reviewed: '2026-11-20',
     name: 'HMAC Generator',
     description: 'Sign messages with HMAC-SHA and verify signatures against a shared secret.',
     category: 'cryptography',
@@ -70,6 +75,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'aes-encryption',
+    reviewed: '2026-11-21',
     name: 'AES Encryption',
     description: 'Encrypt and decrypt text or files with AES-256-GCM, or use the OpenSSL-compatible AES-256-CBC format.',
     category: 'cryptography',
@@ -88,6 +94,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'rsa-key-workbench',
+    reviewed: '2026-11-22',
     name: 'RSA & ECC Key Workbench',
     description: 'Generate RSA or ECDSA key pairs, export PEM keys and encrypt with RSA-OAEP.',
     category: 'cryptography',
@@ -106,6 +113,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'password-generator',
+    reviewed: '2026-11-23',
     name: 'Password Generator',
     description: 'Generate strong random passwords with an entropy score and strength rating.',
     category: 'cryptography',
@@ -124,6 +132,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'checksum-generator',
+    reviewed: '2026-11-24',
     name: 'Checksum Generator',
     description: 'Compute CRC-32, CRC-16 and Adler-32 checksums to verify data integrity.',
     category: 'cryptography',
@@ -142,6 +151,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'key-derivation',
+    reviewed: '2026-11-25',
     name: 'Key Derivation Workbench',
     description: 'Derive keys from a passphrase with PBKDF2 or HKDF and inspect the raw output.',
     category: 'cryptography',
@@ -162,6 +172,7 @@ export const tools: Tool[] = [
   // Encoding & Data
   {
     slug: 'base64',
+    reviewed: '2026-12-25',
     name: 'Base64 Encoder & Decoder',
     description: 'Encode and decode Base64 and Base64URL with full Unicode support.',
     category: 'encoding',
@@ -180,6 +191,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'url-encoder',
+    reviewed: '2026-11-27',
     name: 'URL Encoder & Decoder',
     description: 'Percent-encode and decode URLs, query strings and path segments.',
     category: 'encoding',
@@ -198,6 +210,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'json-formatter',
+    reviewed: '2026-11-28',
     name: 'JSON Formatter & Validator',
     description: 'Format, minify and validate JSON with precise error locations.',
     category: 'encoding',
@@ -216,6 +229,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'jwt-decoder',
+    reviewed: '2026-12-25',
     name: 'JWT Decoder',
     description: 'Decode JWT headers and payloads and inspect claims, expiry and algorithm.',
     category: 'encoding',
@@ -236,6 +250,7 @@ export const tools: Tool[] = [
   // Networking & Identifiers
   {
     slug: 'ip-calculator',
+    reviewed: '2026-11-30',
     name: 'IP Subnet Calculator',
     description: 'Calculate IPv4 network, broadcast, mask and usable host range from CIDR.',
     category: 'networking',
@@ -254,6 +269,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'uuid-generator',
+    reviewed: '2026-12-01',
     name: 'UUID Generator',
     description: 'Generate cryptographically random UUID v4 identifiers in bulk and validate them.',
     category: 'networking',
@@ -272,6 +288,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'timestamp-converter',
+    reviewed: '2026-12-02',
     name: 'Timestamp Converter',
     description: 'Convert Unix timestamps to ISO, UTC and local dates, and back again.',
     category: 'networking',
@@ -292,6 +309,7 @@ export const tools: Tool[] = [
   // Generators & Productivity
   {
     slug: 'qr-code-generator',
+    reviewed: '2026-11-16',
     name: 'QR Code Generator',
     description: 'Create downloadable, high-resolution QR codes for links or plain text.',
     category: 'generators',
@@ -310,6 +328,7 @@ export const tools: Tool[] = [
   },
   {
     slug: 'username-generator',
+    reviewed: '2026-11-17',
     name: 'Username Generator',
     description: 'Generate readable usernames with configurable styles, separators and length.',
     category: 'generators',

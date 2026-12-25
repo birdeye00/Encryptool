@@ -3,7 +3,7 @@ import { SITE_URL, useSeo } from '../lib/seo'
 
 export function ContactPage() {
   useSeo({
-    title: 'Contact | Encryptool Has No Email or Contact Form',
+    title: 'Contact: How to Find Answers Without Email or a Form',
     description:
       'Encryptool does not publish an email address and does not run a contact form. Find answers in the About page, guides, test vectors and privacy policy.',
     path: '/contact',

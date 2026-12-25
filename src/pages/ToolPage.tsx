@@ -10,7 +10,6 @@ import { snippets } from '../data/snippets'
 import { getTool, toolPath, tools } from '../data/tools'
 import { formatDate } from '../lib/dates'
 import {
-  CONTENT_UPDATED,
   breadcrumbSchema,
   faqSchema,
   useSeo,
@@ -64,6 +63,7 @@ function ToolContent({ tool }: { tool: NonNullable<ReturnType<typeof getTool>> }
         path: url,
         category: category.name,
         features: tool.features,
+        dateModified: tool.reviewed,
       }),
       ...(content?.faq.length ? [faqSchema(content.faq)] : []),
       breadcrumbSchema([
@@ -101,7 +101,7 @@ function ToolContent({ tool }: { tool: NonNullable<ReturnType<typeof getTool>> }
             </span>
             <span className="badge badge-neutral">
               <Icon name="clock" size={12} />
-              Last reviewed: {formatDate(CONTENT_UPDATED)}
+              Last reviewed: {formatDate(tool.reviewed)}
             </span>
           </div>
         </div>

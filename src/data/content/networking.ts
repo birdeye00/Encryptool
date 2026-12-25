@@ -70,7 +70,6 @@ export const networkingContent: Record<string, ToolContent> = {
         'vpc cidr overlap',
       ],
       datePublished: '2026-11-30',
-      dateModified: '2026-12-24',
       readMinutes: 8,
       intro:
         'Subnetting is arithmetic plus a plan. Once you can convert a prefix length into a block size and see where the boundaries fall, most network design questions become simple, and most routing accidents become avoidable.',
@@ -234,7 +233,6 @@ export const networkingContent: Record<string, ToolContent> = {
         'database uuid primary key',
       ],
       datePublished: '2026-12-01',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'A UUID looks like a random string, but the version nibble tells you how it was built. That difference decides whether your identifiers sort by time, whether they leak information, and how they behave as a primary key.',
@@ -389,7 +387,6 @@ console.log([hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16,
         'timezone bug',
       ],
       datePublished: '2026-12-02',
-      dateModified: '2026-12-24',
       readMinutes: 7,
       intro:
         'A Unix timestamp is one number, which is why it is so useful and so easy to misuse. Unit confusion and timezone assumptions account for most date bugs in production, and both are avoidable with a consistent convention.',

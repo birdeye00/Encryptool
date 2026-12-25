@@ -6,7 +6,7 @@ type Mode = 'encode' | 'decode'
 
 export function Base64Tool() {
   const [mode, setMode] = useState<Mode>('encode')
-  const [input, setInput] = useState('Encryptool: private by design 🔐')
+  const [input, setInput] = useState('')
   const [urlSafe, setUrlSafe] = useState(false)
 
   const result = useMemo(() => {
