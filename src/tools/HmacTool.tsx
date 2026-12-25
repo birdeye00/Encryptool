@@ -7,8 +7,8 @@ type Encoding = 'hex' | 'base64'
 const hashes = ['SHA-256', 'SHA-512', 'SHA-384', 'SHA-1']
 
 export function HmacTool() {
-  const [message, setMessage] = useState('{"event":"payment.succeeded","id":"evt_123"}')
-  const [secret, setSecret] = useState('whsec_example_shared_secret')
+  const [message, setMessage] = useState('')
+  const [secret, setSecret] = useState('')
   const [hash, setHash] = useState('SHA-256')
   const [encoding, setEncoding] = useState<Encoding>('hex')
   const [signatureHex, setSignatureHex] = useState('')

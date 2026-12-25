@@ -22,7 +22,7 @@ export function RsaTool() {
   const [privatePem, setPrivatePem] = useState('')
   const [generating, setGenerating] = useState(false)
   const [keyError, setKeyError] = useState('')
-  const [plaintext, setPlaintext] = useState('Encryptool RSA-OAEP demo message')
+  const [plaintext, setPlaintext] = useState('')
   const [ciphertext, setCiphertext] = useState('')
   const [decrypted, setDecrypted] = useState('')
   const [opError, setOpError] = useState('')

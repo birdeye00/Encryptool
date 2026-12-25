@@ -159,7 +159,7 @@ function identify(raw: string): { candidates: Candidate[]; length: number; chars
 }
 
 export function HashIdentifyTool() {
-  const [input, setInput] = useState('5f4dcc3b5aa765d61d8327deb882cf99')
+  const [input, setInput] = useState('')
   const result = useMemo(() => identify(input), [input])
 
   return (

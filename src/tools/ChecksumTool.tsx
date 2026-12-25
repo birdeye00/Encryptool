@@ -10,7 +10,7 @@ function hex(value: number, digits: number): string {
 
 export function ChecksumTool() {
   const [source, setSource] = useState<Source>('text')
-  const [text, setText] = useState('The quick brown fox jumps over the lazy dog')
+  const [text, setText] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [values, setValues] = useState<{ crc32: number; crc16: number; adler32: number; size: number } | null>(null)
   const [error, setError] = useState('')

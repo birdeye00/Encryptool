@@ -26,7 +26,7 @@ function sortValue(value: unknown): unknown {
 }
 
 export function JsonTool() {
-  const [input, setInput] = useState(sample)
+  const [input, setInput] = useState('')
   const [view, setView] = useState<View>('format')
   const [indent, setIndent] = useState('2')
   const [sortKeys, setSortKeys] = useState(false)

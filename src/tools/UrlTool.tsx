@@ -8,7 +8,7 @@ export function UrlTool() {
   const [mode, setMode] = useState<Mode>('encode')
   const [scope, setScope] = useState<Scope>('full')
   const [plusAsSpace, setPlusAsSpace] = useState(true)
-  const [input, setInput] = useState('https://example.com/search?q=encryption tools&lang=en')
+  const [input, setInput] = useState('')
 
   const result = useMemo(() => {
     if (!input) return { output: '', error: '' }

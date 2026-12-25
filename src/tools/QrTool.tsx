@@ -5,7 +5,7 @@ import { Alert, Button, Field, Panel } from '../components/ui'
 type Level = 'L' | 'M' | 'Q' | 'H'
 
 export function QrTool() {
-  const [text, setText] = useState('https://encryptool.online')
+  const [text, setText] = useState('')
   const [size, setSize] = useState(320)
   const [margin, setMargin] = useState(2)
   const [level, setLevel] = useState<Level>('M')

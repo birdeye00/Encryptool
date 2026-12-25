@@ -49,7 +49,7 @@ export function AesTool() {
   const [format, setFormat] = useState<Format>('encryptool')
   const [source, setSource] = useState<Source>('text')
   const [passphrase, setPassphrase] = useState('')
-  const [input, setInput] = useState('Meet me at the usual place at noon.')
+  const [input, setInput] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [output, setOutput] = useState('')
   const [outputBytes, setOutputBytes] = useState<Uint8Array | null>(null)

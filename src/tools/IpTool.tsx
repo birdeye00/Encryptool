@@ -105,7 +105,7 @@ function calculate(input: string): { subnet: Subnet | null; error: string } {
 }
 
 export function IpTool() {
-  const [input, setInput] = useState('192.168.1.0/24')
+  const [input, setInput] = useState('')
   const { subnet, error } = useMemo(() => calculate(input), [input])
 
   return (

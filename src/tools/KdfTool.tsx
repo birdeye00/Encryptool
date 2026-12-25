@@ -7,9 +7,9 @@ type Encoding = 'hex' | 'base64'
 
 export function KdfTool() {
   const [mode, setMode] = useState<Mode>('PBKDF2')
-  const [secret, setSecret] = useState('correct horse battery staple')
-  const [salt, setSalt] = useState('encryptool-demo-salt')
-  const [info, setInfo] = useState('encryptool-context')
+  const [secret, setSecret] = useState('')
+  const [salt, setSalt] = useState('')
+  const [info, setInfo] = useState('')
   const [iterations, setIterations] = useState(210000)
   const [hash, setHash] = useState('SHA-256')
   const [length, setLength] = useState(32)
