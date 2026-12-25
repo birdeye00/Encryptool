@@ -1,0 +1,29 @@
+{
+  "name": "encryptool",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/run-vite.mjs",
+    "build": "tsc -b && node scripts/run-vite.mjs build && node scripts/run-vite.mjs build --ssr src/prerender/entry.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "node scripts/run-vite.mjs preview",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.5.1",
+    "bcryptjs": "^3.0.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@rolldown/binding-wasm32-wasi": "1.2.16",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.6"
+  }
+}

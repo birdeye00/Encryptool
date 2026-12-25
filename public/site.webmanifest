@@ -1,0 +1,31 @@
+{
+  "name": "Encryptool: Cryptography Tools That Never See Your Data",
+  "short_name": "Encryptool",
+  "description": "17 free, private cryptography, encoding, networking and generator tools that run entirely in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f8fb",
+  "theme_color": "#0d1730",
+  "lang": "en",
+  "categories": ["developer", "utilities", "security"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
